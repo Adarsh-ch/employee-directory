@@ -21,6 +21,8 @@ Create an empty database:
 createdb employee_directory
 ```
 
+The tables are not created by the app itself. Step 2 does that with `npm run db:init`.
+
 ### 2. Backend
 
 ```bash
@@ -31,7 +33,13 @@ npm run db:init          # creates the table and loads sample data
 npm run start:dev        # http://localhost:3000
 ```
 
-`npm run db:init` runs `db/schema.sql` and `db/seed.sql`. It is safe to run again; it won't duplicate rows.
+`DATABASE_URL` has the form `postgres://USER:PASSWORD@localhost:5432/employee_directory`. If your local Postgres has no password, leave it out: `postgres://USER@localhost:5432/employee_directory`.
+
+`npm run db:init` runs `db/schema.sql` and `db/seed.sql`. It is safe to run again; it won't duplicate rows. To look at the data:
+
+```bash
+psql -d employee_directory -c "select employee_id, first_name, department, status from employees"
+```
 
 ### 3. Frontend
 
